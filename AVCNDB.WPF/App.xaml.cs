@@ -155,10 +155,33 @@ public partial class App : Application
         
         Log.Information("Application AVCNDB démarrée");
 
+        // Initialize database (create tables if not exist)
+        await InitializeDatabaseAsync();
+
         var mainWindow = Services.GetRequiredService<MainWindow>();
         mainWindow.Show();
 
         base.OnStartup(e);
+    }
+
+    private async Task InitializeDatabaseAsync()
+    {
+        try
+        {
+            using var scope = Services.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            
+            Log.Information("Initialisation de la base de données...");
+            
+            // Create database and tables if they don't exist
+            await dbContext.Database.EnsureCreatedAsync();
+            
+            Log.Information("Base de données initialisée avec succès");
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Erreur lors de l'initialisation de la base de données");
+        }
     }
 
     protected override async void OnExit(ExitEventArgs e)
