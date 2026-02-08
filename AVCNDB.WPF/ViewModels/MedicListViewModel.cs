@@ -91,8 +91,16 @@ public partial class MedicListViewModel : ViewModelBase
 
     private async Task InitializeAsync()
     {
-        await LoadFiltersAsync();
-        await LoadDataAsync();
+        try
+        {
+            await LoadFiltersAsync();
+            await LoadDataAsync();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"MedicListViewModel InitializeAsync error: {ex.Message}");
+            ErrorMessage = ex.Message;
+        }
     }
 
     private async Task LoadFiltersAsync()

@@ -1,0 +1,93 @@
+<UserControl x:Class="AVCNDB.WPF.Views.FormesListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:vm="clr-namespace:AVCNDB.WPF.ViewModels"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:FormesListViewModel}"
+             Background="{DynamicResource MaterialDesignBackground}">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barre d'outils -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource MaterialDesignPaper}"
+                Padding="24,16"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Recherche -->
+                <TextBox Grid.Column="0"
+                         Width="350"
+                         HorizontalAlignment="Left"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="🔍 Rechercher une forme..."
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}" />
+
+                <!-- Actions -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Command="{Binding RefreshCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}"
+                            ToolTip="Rafraîchir">
+                        <materialDesign:PackIcon Kind="Refresh" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Liste des formes -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Formes}"
+                  SelectedItem="{Binding SelectedForme}"
+                  Style="{StaticResource ModernDataGridStyle}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  Margin="24,16">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding recordid}" Width="80" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Forme" Binding="{Binding itemname}" Width="*"/>
+                <DataGridTextColumn Header="Abrév." Binding="{Binding abname}" Width="180"/>
+                <DataGridTextColumn Header="Sub" Binding="{Binding subvalue}" Width="160"/>
+                <DataGridTextColumn Header="Groupe" Binding="{Binding formgroup}" Width="160"/>
+
+                <DataGridTemplateColumn Header="Actions" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                    Style="{StaticResource MaterialDesignIconButton}"
+                                    Foreground="{StaticResource ErrorBrush}"
+                                    ToolTip="Supprimer"
+                                    Width="32" Height="32">
+                                <materialDesign:PackIcon Kind="Delete" Width="18" Height="18"/>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Indicateur de chargement -->
+        <ProgressBar Grid.Row="1"
+                     IsIndeterminate="True"
+                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}"
+                     VerticalAlignment="Top"
+                     Margin="24,0"/>
+    </Grid>
+</UserControl>

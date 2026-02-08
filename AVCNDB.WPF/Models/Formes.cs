@@ -34,4 +34,7 @@ public class Formes : ITrackable
 
     public DateTime? addedat { get; set; }
     public DateTime? updatedat { get; set; }
+
+    [NotMapped]
+    public string Formename => itemname;
 }

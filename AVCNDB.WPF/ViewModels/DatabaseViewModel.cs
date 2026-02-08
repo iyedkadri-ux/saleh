@@ -29,6 +29,12 @@ public partial class DatabaseViewModel : ViewModelBase
     private LabosListViewModel _labosListViewModel;
 
     [ObservableProperty]
+    private FormesListViewModel _formesListViewModel;
+
+    [ObservableProperty]
+    private VoiesListViewModel _voiesListViewModel;
+
+    [ObservableProperty]
     private InteractionsViewModel _interactionsViewModel;
 
     public DatabaseViewModel(
@@ -36,6 +42,8 @@ public partial class DatabaseViewModel : ViewModelBase
         DciListViewModel dciListViewModel,
         FamiliesListViewModel familiesListViewModel,
         LabosListViewModel labosListViewModel,
+        FormesListViewModel formesListViewModel,
+        VoiesListViewModel voiesListViewModel,
         InteractionsViewModel interactionsViewModel,
         INavigationService navigationService)
     {
@@ -46,6 +54,8 @@ public partial class DatabaseViewModel : ViewModelBase
         DciListViewModel = dciListViewModel;
         FamiliesListViewModel = familiesListViewModel;
         LabosListViewModel = labosListViewModel;
+        FormesListViewModel = formesListViewModel;
+        VoiesListViewModel = voiesListViewModel;
         InteractionsViewModel = interactionsViewModel;
     }
 

@@ -24,7 +24,7 @@
                            Foreground="{StaticResource PrimaryBrush}"/>
                 <TextBlock Text="Gestion des tables principales de la base pharmaceutique" 
                            Style="{StaticResource MaterialDesignBody2TextBlock}"
-                           Foreground="{DynamicResource MaterialDesignBodyLight}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
                            Margin="0,4,0,0"/>
             </StackPanel>
         </Border>
@@ -88,13 +88,7 @@
                         <TextBlock Text="Formes" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="14"/>
                     </StackPanel>
                 </TabItem.Header>
-                <Grid>
-                    <TextBlock Text="Page Formes - À venir..." 
-                               Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                               HorizontalAlignment="Center" 
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource MaterialDesignBodyLight}"/>
-                </Grid>
+                <views:FormesListView DataContext="{Binding FormesListViewModel}"/>
             </TabItem>
 
             <!-- Onglet Voies -->
@@ -105,13 +99,7 @@
                         <TextBlock Text="Voies" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="14"/>
                     </StackPanel>
                 </TabItem.Header>
-                <Grid>
-                    <TextBlock Text="Page Voies - À venir..." 
-                               Style="{StaticResource MaterialDesignHeadline5TextBlock}"
-                               HorizontalAlignment="Center" 
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource MaterialDesignBodyLight}"/>
-                </Grid>
+                <views:VoiesListView DataContext="{Binding VoiesListViewModel}"/>
             </TabItem>
 
             <!-- Onglet Interactions -->

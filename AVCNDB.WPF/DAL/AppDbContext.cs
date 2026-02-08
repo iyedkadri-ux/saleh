@@ -61,9 +61,125 @@ public class AppDbContext : DbContext
     // ============================================
     public DbSet<Stock> Stocks { get; set; } = null!;
 
+    // ============================================
+    // TABLES DE LIAISON (RELATIONNEL)
+    // ============================================
+    public DbSet<MedicDciLink> MedicDciLinks { get; set; } = null!;
+    public DbSet<MedicFamilyLink> MedicFamilyLinks { get; set; } = null!;
+    public DbSet<MedicFormeLink> MedicFormeLinks { get; set; } = null!;
+    public DbSet<MedicVoieLink> MedicVoieLinks { get; set; } = null!;
+    public DbSet<MedicPresentLink> MedicPresentLinks { get; set; } = null!;
+    public DbSet<MedicLaboLink> MedicLaboLinks { get; set; } = null!;
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // ============================================
+        // RELATIONS (FK) VIA TABLES DE LIAISON
+        // ============================================
+
+        modelBuilder.Entity<MedicDciLink>()
+            .HasIndex(l => new { l.medic_recordid, l.slot })
+            .IsUnique()
+            .HasDatabaseName("UX_medic_dci");
+
+        modelBuilder.Entity<MedicDciLink>()
+            .HasOne(l => l.Medic)
+            .WithMany(m => m.DciLinks)
+            .HasForeignKey(l => l.medic_recordid)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<MedicDciLink>()
+            .HasOne(l => l.Dci)
+            .WithMany()
+            .HasForeignKey(l => l.dci_recordid)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<MedicFamilyLink>()
+            .HasIndex(l => new { l.medic_recordid, l.slot })
+            .IsUnique()
+            .HasDatabaseName("UX_medic_family");
+
+        modelBuilder.Entity<MedicFamilyLink>()
+            .HasOne(l => l.Medic)
+            .WithMany(m => m.FamilyLinks)
+            .HasForeignKey(l => l.medic_recordid)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<MedicFamilyLink>()
+            .HasOne(l => l.Family)
+            .WithMany()
+            .HasForeignKey(l => l.family_recordid)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<MedicFormeLink>()
+            .HasIndex(l => l.medic_recordid)
+            .IsUnique()
+            .HasDatabaseName("UX_medic_forme");
+
+        modelBuilder.Entity<MedicFormeLink>()
+            .HasOne(l => l.Medic)
+            .WithMany(m => m.FormeLinks)
+            .HasForeignKey(l => l.medic_recordid)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<MedicFormeLink>()
+            .HasOne(l => l.Forme)
+            .WithMany()
+            .HasForeignKey(l => l.forme_recordid)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<MedicVoieLink>()
+            .HasIndex(l => l.medic_recordid)
+            .IsUnique()
+            .HasDatabaseName("UX_medic_voie");
+
+        modelBuilder.Entity<MedicVoieLink>()
+            .HasOne(l => l.Medic)
+            .WithMany(m => m.VoieLinks)
+            .HasForeignKey(l => l.medic_recordid)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<MedicVoieLink>()
+            .HasOne(l => l.Voie)
+            .WithMany()
+            .HasForeignKey(l => l.voie_recordid)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<MedicPresentLink>()
+            .HasIndex(l => l.medic_recordid)
+            .IsUnique()
+            .HasDatabaseName("UX_medic_present");
+
+        modelBuilder.Entity<MedicPresentLink>()
+            .HasOne(l => l.Medic)
+            .WithMany(m => m.PresentLinks)
+            .HasForeignKey(l => l.medic_recordid)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<MedicPresentLink>()
+            .HasOne(l => l.Present)
+            .WithMany()
+            .HasForeignKey(l => l.present_recordid)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<MedicLaboLink>()
+            .HasIndex(l => l.medic_recordid)
+            .IsUnique()
+            .HasDatabaseName("UX_medic_labo");
+
+        modelBuilder.Entity<MedicLaboLink>()
+            .HasOne(l => l.Medic)
+            .WithMany(m => m.LaboLinks)
+            .HasForeignKey(l => l.medic_recordid)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<MedicLaboLink>()
+            .HasOne(l => l.Labo)
+            .WithMany()
+            .HasForeignKey(l => l.labo_recordid)
+            .OnDelete(DeleteBehavior.Restrict);
 
         // ============================================
         // CONFIGURATION DES INDEX
@@ -86,20 +202,7 @@ public class AppDbContext : DbContext
             .HasIndex(m => m.labo)
             .HasDatabaseName("IX_Medic_Labo");
 
-        // Index sur DCI
-        modelBuilder.Entity<Dci>()
-            .HasIndex(d => d.itemname)
-            .HasDatabaseName("IX_Dci_ItemName");
-
-        // Index sur Families
-        modelBuilder.Entity<Families>()
-            .HasIndex(f => f.itemname)
-            .HasDatabaseName("IX_Families_ItemName");
-
-        // Index sur Labos
-        modelBuilder.Entity<Labos>()
-            .HasIndex(l => l.itemname)
-            .HasDatabaseName("IX_Labos_ItemName");
+        // Index sur DCI/Families/Labos sont définis plus haut (section relations)
 
         // Index sur Stock pour alertes
         modelBuilder.Entity<Stock>()

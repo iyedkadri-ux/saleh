@@ -85,7 +85,7 @@ public partial class App : Application
         // ============================================
         // REPOSITORIES
         // ============================================
-        services.AddTransient<IRepository<Medic>, Repository<Medic>>();
+        services.AddTransient<IRepository<Medic>, MedicRepository>();
         services.AddTransient<IRepository<Dci>, Repository<Dci>>();
         services.AddTransient<IRepository<Labos>, Repository<Labos>>();
         services.AddTransient<IRepository<Families>, Repository<Families>>();
@@ -121,6 +121,8 @@ public partial class App : Application
         services.AddTransient<StockViewModel>();
         services.AddTransient<SettingsViewModel>();
         services.AddTransient<DatabaseViewModel>();
+        services.AddTransient<FormesListViewModel>();
+        services.AddTransient<VoiesListViewModel>();
 
         // ============================================
         // VIEWS
@@ -137,6 +139,8 @@ public partial class App : Application
         services.AddTransient<StockView>();
         services.AddTransient<SettingsView>();
         services.AddTransient<DatabaseView>();
+        services.AddTransient<FormesListView>();
+        services.AddTransient<VoiesListView>();
         services.AddTransient<LibraryView>();
         services.AddTransient<MovementsView>();
         services.AddTransient<ToolsView>();
@@ -151,6 +155,11 @@ public partial class App : Application
 
     protected override async void OnStartup(StartupEventArgs e)
     {
+        // Add global exception handlers
+        DispatcherUnhandledException += App_DispatcherUnhandledException;
+        AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+        TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
+
         await _host.StartAsync();
         
         Log.Information("Application AVCNDB démarrée");
@@ -162,6 +171,43 @@ public partial class App : Application
         mainWindow.Show();
 
         base.OnStartup(e);
+    }
+
+    private static bool _isHandlingException = false;
+
+    private void App_DispatcherUnhandledException(object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
+    {
+        if (_isHandlingException) 
+        {
+            e.Handled = true;
+            return;
+        }
+        
+        _isHandlingException = true;
+        Log.Error(e.Exception, "Unhandled Dispatcher Exception: {Message}", e.Exception.Message);
+        
+        // Write to file directly to ensure we capture the error
+        try
+        {
+            var errorFile = Path.Combine(AppContext.BaseDirectory, "logs", "crash_error.txt");
+            File.WriteAllText(errorFile, $"{DateTime.Now}: {e.Exception}\n\n{e.Exception.StackTrace}");
+        }
+        catch { }
+        
+        e.Handled = true; // Prevent app from crashing
+        _isHandlingException = false;
+    }
+
+    private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
+    {
+        var exception = e.ExceptionObject as Exception;
+        Log.Fatal(exception, "Unhandled Domain Exception: {Message}", exception?.Message);
+    }
+
+    private void TaskScheduler_UnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+    {
+        Log.Error(e.Exception, "Unobserved Task Exception: {Message}", e.Exception.Message);
+        e.SetObserved(); // Prevent app from crashing
     }
 
     private async Task InitializeDatabaseAsync()

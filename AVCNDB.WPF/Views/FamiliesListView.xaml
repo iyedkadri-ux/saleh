@@ -77,12 +77,12 @@
             
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" 
-                                    Binding="{Binding Familyid}" 
+                                    Binding="{Binding recordid}" 
                                     Width="80"
                                     IsReadOnly="True"/>
                 
                 <DataGridTextColumn Header="Nom de la famille" 
-                                    Binding="{Binding Familyname}" 
+                                    Binding="{Binding itemname}" 
                                     Width="*"/>
 
                 <DataGridTemplateColumn Header="Médicaments" Width="120">

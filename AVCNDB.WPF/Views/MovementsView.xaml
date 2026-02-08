@@ -21,7 +21,7 @@
                            Foreground="{StaticResource PrimaryBrush}"/>
                 <TextBlock Text="Gestion des mouvements de stock (entrées/sorties)" 
                            Style="{StaticResource MaterialDesignBody2TextBlock}"
-                           Foreground="{DynamicResource MaterialDesignBodyLight}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
                            Margin="0,4,0,0"/>
             </StackPanel>
         </Border>
@@ -38,13 +38,13 @@
                            Style="{StaticResource MaterialDesignHeadline5TextBlock}"
                            HorizontalAlignment="Center" 
                            Margin="0,24,0,0"
-                           Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                           Foreground="{StaticResource TextSecondaryBrush}"/>
                 <TextBlock Text="Cette section permettra de gérer les entrées et sorties de stock,&#x0a;les inventaires et l'historique des mouvements." 
                            Style="{StaticResource MaterialDesignBody1TextBlock}"
                            HorizontalAlignment="Center" 
                            TextAlignment="Center"
                            Margin="0,8,0,0"
-                           Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                           Foreground="{StaticResource TextSecondaryBrush}"/>
             </StackPanel>
         </Grid>
     </Grid>

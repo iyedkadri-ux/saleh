@@ -15,6 +15,9 @@ public partial class MedicEditViewModel : ViewModelBase
     private readonly IRepository<Families> _familyRepository;
     private readonly IRepository<Labos> _laboRepository;
     private readonly IRepository<Dci> _dciRepository;
+    private readonly IRepository<Formes> _formeRepository;
+    private readonly IRepository<Voies> _voieRepository;
+    private readonly IRepository<Presents> _presentRepository;
     private readonly INavigationService _navigationService;
     private readonly IDialogService _dialogService;
 
@@ -42,9 +45,14 @@ public partial class MedicEditViewModel : ViewModelBase
     [ObservableProperty]
     private ObservableCollection<Dci> _dcis = new();
 
-    // Erreurs de validation
     [ObservableProperty]
-    private string? _errorMessage;
+    private ObservableCollection<Formes> _formes = new();
+
+    [ObservableProperty]
+    private ObservableCollection<Voies> _voies = new();
+
+    [ObservableProperty]
+    private ObservableCollection<Presents> _presents = new();
 
     [ObservableProperty]
     private bool _hasError;
@@ -54,6 +62,9 @@ public partial class MedicEditViewModel : ViewModelBase
         IRepository<Families> familyRepository,
         IRepository<Labos> laboRepository,
         IRepository<Dci> dciRepository,
+        IRepository<Formes> formeRepository,
+        IRepository<Voies> voieRepository,
+        IRepository<Presents> presentRepository,
         INavigationService navigationService,
         IDialogService dialogService)
     {
@@ -61,13 +72,16 @@ public partial class MedicEditViewModel : ViewModelBase
         _familyRepository = familyRepository;
         _laboRepository = laboRepository;
         _dciRepository = dciRepository;
+        _formeRepository = formeRepository;
+        _voieRepository = voieRepository;
+        _presentRepository = presentRepository;
         _navigationService = navigationService;
         _dialogService = dialogService;
     }
 
-    public override void OnNavigatedTo(object? parameter)
+    public override async void OnNavigatedTo(object? parameter)
     {
-        _ = InitializeAsync(parameter);
+        await InitializeAsync(parameter);
     }
 
     private async Task InitializeAsync(object? parameter)
@@ -104,6 +118,15 @@ public partial class MedicEditViewModel : ViewModelBase
 
             var dcis = await _dciRepository.GetAllAsync();
             Dcis = new ObservableCollection<Dci>(dcis);
+
+            var formes = await _formeRepository.GetAllAsync();
+            Formes = new ObservableCollection<Formes>(formes);
+
+            var voies = await _voieRepository.GetAllAsync();
+            Voies = new ObservableCollection<Voies>(voies);
+
+            var presents = await _presentRepository.GetAllAsync();
+            Presents = new ObservableCollection<Presents>(presents);
         }, "Chargement des données de référence...");
     }
 
@@ -133,6 +156,13 @@ public partial class MedicEditViewModel : ViewModelBase
             return false;
         }
 
+        if (string.IsNullOrWhiteSpace(Medic.dci1))
+        {
+            ErrorMessage = "La DCI principale est obligatoire";
+            HasError = true;
+            return false;
+        }
+
         return true;
     }
 
@@ -145,6 +175,9 @@ public partial class MedicEditViewModel : ViewModelBase
                 ErrorMessage ?? "Veuillez corriger les erreurs avant de sauvegarder.");
             return;
         }
+
+        HasError = false;
+        ErrorMessage = null;
 
         await ExecuteAsync(async () =>
         {
@@ -162,6 +195,12 @@ public partial class MedicEditViewModel : ViewModelBase
             
             _navigationService.GoBack();
         }, "Sauvegarde en cours...");
+
+        if (!string.IsNullOrWhiteSpace(ErrorMessage))
+        {
+            HasError = true;
+            await _dialogService.ShowErrorAsync("Erreur", ErrorMessage);
+        }
     }
 
     [RelayCommand]

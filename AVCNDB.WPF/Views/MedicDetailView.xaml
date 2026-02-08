@@ -119,7 +119,7 @@
                         
                         <!-- DCI principal -->
                         <TextBlock Text="{Binding Medic.Dci1Navigation.Dciname}" 
-                                   Style="{StaticResource DciLabelStyle}"
+                                   Style="{StaticResource DciTextStyle}"
                                    FontSize="16"
                                    Margin="0,8,0,0"/>
                     </StackPanel>

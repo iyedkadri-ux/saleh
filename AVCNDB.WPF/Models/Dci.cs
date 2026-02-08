@@ -25,4 +25,7 @@ public class Dci : ITrackable
 
     public DateTime? addedat { get; set; }
     public DateTime? updatedat { get; set; }
+
+    [NotMapped]
+    public string Dciname => itemname;
 }

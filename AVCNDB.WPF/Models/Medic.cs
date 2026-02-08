@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text;
 
 namespace AVCNDB.WPF.Models;
 
@@ -212,4 +213,62 @@ public class Medic : ITrackable
     public string tatouage { get; set; } = string.Empty;
     
     public int isotc { get; set; }
+
+    // ============================================
+    // NAVIGATIONS (RELATIONNEL EF CORE - inféré)
+    // ============================================
+
+    public ICollection<MedicDciLink> DciLinks { get; set; } = new List<MedicDciLink>();
+    public ICollection<MedicFamilyLink> FamilyLinks { get; set; } = new List<MedicFamilyLink>();
+    public ICollection<MedicFormeLink> FormeLinks { get; set; } = new List<MedicFormeLink>();
+    public ICollection<MedicVoieLink> VoieLinks { get; set; } = new List<MedicVoieLink>();
+    public ICollection<MedicPresentLink> PresentLinks { get; set; } = new List<MedicPresentLink>();
+    public ICollection<MedicLaboLink> LaboLinks { get; set; } = new List<MedicLaboLink>();
+
+    public Dci? Dci1Navigation { get; set; }
+    public Dci? Dci2Navigation { get; set; }
+    public Dci? Dci3Navigation { get; set; }
+    public Dci? Dci4Navigation { get; set; }
+
+    public Formes? FormeNavigation { get; set; }
+    public Voies? VoieNavigation { get; set; }
+    public Presents? PresentNavigation { get; set; }
+    public Labos? LaboNavigation { get; set; }
+
+    public Families? Family1Navigation { get; set; }
+    public Families? Family2Navigation { get; set; }
+    public Families? Family3Navigation { get; set; }
+
+    // ============================================
+    // ALIAS UI (bindings existants)
+    // ============================================
+
+    [NotMapped]
+    public Families? FamilyNavigation => Family1Navigation;
+
+    [NotMapped]
+    public string Dosage1 => BuildDosage(dose1, u1);
+
+    [NotMapped]
+    public string Dosage2 => BuildDosage(dose2, u2);
+
+    [NotMapped]
+    public string Dosage3 => BuildDosage(dose3, u3);
+
+    [NotMapped]
+    public string Dosage4 => BuildDosage(dose4, u4);
+
+    [NotMapped]
+    public string Dosage5 => BuildDosage(dose5, u5);
+
+    private static string BuildDosage(string dose, string unite)
+    {
+        var d = (dose ?? string.Empty).Trim();
+        var u = (unite ?? string.Empty).Trim();
+
+        if (string.IsNullOrEmpty(d) && string.IsNullOrEmpty(u)) return string.Empty;
+        if (string.IsNullOrEmpty(u)) return d;
+        if (string.IsNullOrEmpty(d)) return u;
+        return $"{d} {u}";
+    }
 }

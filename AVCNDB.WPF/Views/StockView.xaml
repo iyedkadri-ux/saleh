@@ -180,7 +180,7 @@
                                            Style="{StaticResource MedicNameStyle}"
                                            TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Text="{Binding MedicNavigation.Dci1Navigation.Dciname}" 
-                                           Style="{StaticResource DciLabelStyle}"
+                                           Style="{StaticResource DciTextStyle}"
                                            TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
                         </DataTemplate>

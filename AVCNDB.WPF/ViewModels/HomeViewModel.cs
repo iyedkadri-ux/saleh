@@ -47,8 +47,8 @@ public partial class HomeViewModel : ViewModelBase
         _stockService = stockService;
         _navigationService = navigationService;
 
-        // Ne pas charger automatiquement les données - la base peut ne pas être disponible
-        // L'utilisateur peut rafraîchir manuellement
+        // Charger automatiquement les données au démarrage
+        _ = LoadDashboardDataAsync();
     }
 
     private async Task LoadDashboardDataAsync()

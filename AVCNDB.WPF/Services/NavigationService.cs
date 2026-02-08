@@ -1,4 +1,5 @@
 using AVCNDB.WPF.Contracts.Services;
+using AVCNDB.WPF.ViewModels;
 using AVCNDB.WPF.Views;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -35,16 +36,14 @@ public class NavigationService : INavigationService
 
     public void NavigateTo<T>(object? parameter = null) where T : class
     {
+        NotifyNavigatedFrom(CurrentView);
+
         var viewModel = _serviceProvider.GetRequiredService<T>();
         
         // Sauvegarde dans l'historique
         _navigationStack.Push((typeof(T), parameter));
         
-        // Initialiser le ViewModel si nécessaire
-        if (viewModel is INavigationAware navigationAware)
-        {
-            navigationAware.OnNavigatedTo(parameter);
-        }
+        NotifyNavigatedTo(viewModel, parameter);
         
         CurrentView = viewModel;
     }
@@ -55,14 +54,13 @@ public class NavigationService : INavigationService
         var viewModelType = GetViewModelType(pageKey);
         if (viewModelType != null)
         {
+            NotifyNavigatedFrom(CurrentView);
+
             var viewModel = _serviceProvider.GetRequiredService(viewModelType);
             
             _navigationStack.Push((viewModelType, parameter));
             
-            if (viewModel is INavigationAware navigationAware)
-            {
-                navigationAware.OnNavigatedTo(parameter);
-            }
+            NotifyNavigatedTo(viewModel, parameter);
             
             CurrentView = viewModel;
         }
@@ -73,6 +71,8 @@ public class NavigationService : INavigationService
     /// </summary>
     public void NavigateToView(string viewName)
     {
+        NotifyNavigatedFrom(CurrentView);
+
         object? view = viewName switch
         {
             "LibraryView" => new LibraryView(),
@@ -91,6 +91,8 @@ public class NavigationService : INavigationService
     public bool GoBack()
     {
         if (!CanGoBack) return false;
+
+        NotifyNavigatedFrom(CurrentView);
         
         // Retirer la page actuelle
         _navigationStack.Pop();
@@ -98,14 +100,43 @@ public class NavigationService : INavigationService
         // Récupérer la page précédente
         var (previousType, parameter) = _navigationStack.Peek();
         var viewModel = _serviceProvider.GetRequiredService(previousType);
-        
-        if (viewModel is INavigationAware navigationAware)
-        {
-            navigationAware.OnNavigatedTo(parameter);
-        }
+
+        NotifyNavigatedTo(viewModel, parameter);
         
         CurrentView = viewModel;
         return true;
+    }
+
+    private static void NotifyNavigatedTo(object? target, object? parameter)
+    {
+        if (target is null) return;
+
+        if (target is INavigationAware navigationAware)
+        {
+            navigationAware.OnNavigatedTo(parameter);
+            return;
+        }
+
+        if (target is ViewModelBase viewModelBase)
+        {
+            viewModelBase.OnNavigatedTo(parameter);
+        }
+    }
+
+    private static void NotifyNavigatedFrom(object? target)
+    {
+        if (target is null) return;
+
+        if (target is INavigationAware navigationAware)
+        {
+            navigationAware.OnNavigatedFrom();
+            return;
+        }
+
+        if (target is ViewModelBase viewModelBase)
+        {
+            viewModelBase.OnNavigatedFrom();
+        }
     }
 
     private Type? GetViewModelType(string pageKey)

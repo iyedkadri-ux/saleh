@@ -110,6 +110,10 @@
         <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
     </Style>
     
+    <!-- Alias pour rétrocompatibilité -->
+    <Style x:Key="DciLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource DciTextStyle}"/>
+    <Style x:Key="PriceLabelStyle" TargetType="TextBlock" BasedOn="{StaticResource PriceTextStyle}"/>
+    
     <!-- Texte d'erreur -->
     <Style x:Key="ErrorTextStyle" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="Segoe UI"/>

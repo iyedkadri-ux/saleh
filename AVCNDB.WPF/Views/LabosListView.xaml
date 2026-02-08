@@ -77,16 +77,16 @@
             
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" 
-                                    Binding="{Binding Laboid}" 
+                                    Binding="{Binding recordid}" 
                                     Width="80"
                                     IsReadOnly="True"/>
                 
                 <DataGridTextColumn Header="Nom du laboratoire" 
-                                    Binding="{Binding Laboname}" 
+                                    Binding="{Binding itemname}" 
                                     Width="*"/>
 
                 <DataGridTextColumn Header="Pays" 
-                                    Binding="{Binding Country}" 
+                                    Binding="{Binding subvalue}" 
                                     Width="150"/>
 
                 <DataGridTemplateColumn Header="Médicaments" Width="120">

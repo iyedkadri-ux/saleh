@@ -22,4 +22,7 @@ public class Families : ITrackable
 
     public DateTime? addedat { get; set; }
     public DateTime? updatedat { get; set; }
+
+    [NotMapped]
+    public string Familyname => itemname;
 }

@@ -74,6 +74,11 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+
+    <!-- Alias utilisé par certaines vues -->
+    <Style x:Key="MedicCardStyle" TargetType="Border" BasedOn="{StaticResource MedicCardContainerStyle}">
+        <Setter Property="Padding" Value="24"/>
+    </Style>
     
     <!-- En-tête de la fiche médicament -->
     <Style x:Key="MedicCardHeaderStyle" TargetType="Border">

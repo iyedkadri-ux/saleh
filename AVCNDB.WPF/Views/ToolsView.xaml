@@ -21,7 +21,7 @@
                            Foreground="{StaticResource PrimaryBrush}"/>
                 <TextBlock Text="Outils utilitaires et fonctionnalités avancées" 
                            Style="{StaticResource MaterialDesignBody2TextBlock}"
-                           Foreground="{DynamicResource MaterialDesignBodyLight}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
                            Margin="0,4,0,0"/>
             </StackPanel>
         </Border>
@@ -44,7 +44,7 @@
                         <TextBlock Text="Exporter les données vers un fichier Excel" 
                                    Style="{StaticResource MaterialDesignBody2TextBlock}"
                                    TextAlignment="Center"
-                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
                         <Button Content="Exporter" 
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Margin="0,16,0,0"
@@ -66,7 +66,7 @@
                         <TextBlock Text="Importer des données depuis un fichier Excel" 
                                    Style="{StaticResource MaterialDesignBody2TextBlock}"
                                    TextAlignment="Center"
-                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
                         <Button Content="Importer" 
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Margin="0,16,0,0"
@@ -88,7 +88,7 @@
                         <TextBlock Text="Générer un rapport PDF des médicaments" 
                                    Style="{StaticResource MaterialDesignBody2TextBlock}"
                                    TextAlignment="Center"
-                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
                         <Button Content="Générer" 
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Margin="0,16,0,0"
@@ -110,7 +110,7 @@
                         <TextBlock Text="Créer une sauvegarde de la base de données" 
                                    Style="{StaticResource MaterialDesignBody2TextBlock}"
                                    TextAlignment="Center"
-                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
                         <Button Content="Sauvegarder" 
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Margin="0,16,0,0"
@@ -132,7 +132,7 @@
                         <TextBlock Text="Restaurer depuis une sauvegarde" 
                                    Style="{StaticResource MaterialDesignBody2TextBlock}"
                                    TextAlignment="Center"
-                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
                         <Button Content="Restaurer" 
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Margin="0,16,0,0"
@@ -154,7 +154,7 @@
                         <TextBlock Text="Voir les statistiques de la base de données" 
                                    Style="{StaticResource MaterialDesignBody2TextBlock}"
                                    TextAlignment="Center"
-                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                                   Foreground="{StaticResource TextSecondaryBrush}"/>
                         <Button Content="Voir" 
                                 Style="{StaticResource MaterialDesignOutlinedButton}"
                                 Margin="0,16,0,0"
